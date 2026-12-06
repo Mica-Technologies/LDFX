@@ -16,6 +16,12 @@ public interface ClientChunkCache {
     @Nullable
     Chunk ldfx$getLiveChunk(int x, int z);
 
-    /** Takes a chunk the server has just unloaded into the cache; false if the cache is full. */
-    boolean ldfx$retain(int x, int z, Chunk chunk);
+    /**
+     * Unloads the live chunk at {@code x, z} into the cache: what {@code unloadChunk} does, without
+     * calling it, so renderers that track chunk unloads (Celeritas) keep drawing the chunk.
+     *
+     * @return false, having changed nothing, if there is no live chunk with blocks there or the
+     *     cache is full; the caller then unloads it as vanilla does
+     */
+    boolean ldfx$unloadIntoCache(int x, int z);
 }

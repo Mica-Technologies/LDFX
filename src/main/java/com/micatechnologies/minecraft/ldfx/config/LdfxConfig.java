@@ -107,7 +107,9 @@ public final class LdfxConfig {
         cat = "client_chunk_cache";
         c.setCategoryComment(cat, "Client: keep the blocks of chunks the server unloads, so flying back over an area does not rebuild it,\n"
                 + "and areas you have seen stay visible out to your render distance even past the server's view distance.\n"
-                + "Cached chunks are scenery: no entities, no ticking; the server's copy replaces them when it sends one.");
+                + "Cached chunks are scenery: no entities, no ticking; the server's copy replaces them when it sends one.\n"
+                + "Only chunks the server has already sent are kept: ahead of you, and to the sides of a straight flight,\n"
+                + "the view still ends at the server's view distance. Works with the vanilla renderer and with Celeritas.");
         chunkCache = c.getBoolean("enabled", cat, true, "Turn the feature on.");
         chunkCacheMax = c.getInt("max_chunks", cat, 4096, 64, 65536, "Most chunks kept.");
 
